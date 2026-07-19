@@ -37,8 +37,14 @@ app = Flask(__name__)
 # ===========================
 app.config.from_object(Config)
 
-# Enable CORS
-CORS(app)
+# Enable CORS with Production Support
+# Replace 'https://your-frontend.onrender.com' with your actual frontend static site URL once created
+CORS(app, origins=[
+    "http://localhost:5173", 
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+    "https://your-frontend.onrender.com" 
+])
 
 # Initialize Database
 db.init_app(app)
@@ -67,7 +73,6 @@ os.makedirs("uploads", exist_ok=True)
 # Create Database Tables
 # ===========================
 with app.app_context():
-
     db.create_all()
 
     print("=" * 70)
@@ -143,7 +148,7 @@ def uploaded_file(filename):
     return send_from_directory("uploads", filename)
 
 # ===========================
-# Run Server
+# Run Server (Used for Local Development only)
 # ===========================
 if __name__ == "__main__":
     app.run(
